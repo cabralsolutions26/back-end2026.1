@@ -1,0 +1,15 @@
+#ambiente virtual do django
+.venv/
+
+#cache python
+__pycache__/
+
+#django
+db.sqlite3
+*.log
+
+#variaveis do ambiente
+.env
+
+#vs code
+.vscode/
