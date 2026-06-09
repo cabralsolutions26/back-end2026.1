@@ -14,19 +14,17 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
 from django.urls import path
- 
-#Diz para o urls onde encontrar a função ola_mundo
-from cliente.views import ola_mundo, contato, home, formulario
- 
+from . import views
+
+urlpatterns = [
+    path('', views.lista_alunos, name='lista_alunos'),
+]
+
+from django.contrib import admin
+from django.urls import path, include
+
 urlpatterns = [
     path('admin/', admin.site.urls),
- 
-    #Vai chamar a função ola_mundo dentro do views do app cliente
-    #path('endereço/', metodo),
-    path('ola/', ola_mundo),
-    path('contato_form/', contato),
-    path('inicio/', home),
-    path('cadastro/', formulario)
+    path('', include('cadastro.urls')),
 ]
